@@ -1123,6 +1123,7 @@ int main(int argc, char** argv) {
   Framework fw(fw_status_window_visible, 240, 240);
 
   while (1) {
+    monitor_sdl_events();
     fw.handle_keys(); // key event polling
     fw.handle_touch_and_button();
     fw.refresh();
@@ -1147,6 +1148,7 @@ static void hal_init(void) {
    * You have to call 'lv_tick_inc()' in periodically to inform LittelvGL about
    * how much time were elapsed Create an SDL thread to do this*/
   SDL_CreateThread(tick_thread, "tick", NULL);
+
 
   // use pinetime_theme
   // lv_theme_t* th = lv_pinetime_theme_init(
